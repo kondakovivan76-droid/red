@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1c1c1c">
+<title>Kondakov | Private</title>
+
+<style>
+:root {
+  --bg:#1c1c1c;
+  --card:#232323;
+  --gold:#c9a86a;
+  --text:#eaeaea;
+  --muted:#9a9a9a;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Montserrat,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* ===== LOGIN ===== */
+
+.center{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.login{
+  background:var(--card);
+  padding:32px 24px;
+  border-radius:16px;
+  width:100%;
+  max-width:360px;
+  text-align:center;
+}
+
+.login h1{
+  color:var(--gold);
+  margin-bottom:24px;
+  letter-spacing:2px;
+}
+
+input,button{
+  width:100%;
+  padding:14px;
+  border-radius:8px;
+  border:none;
+  font-size:16px;
+}
+
+input{
+  background:#111;
+  color:var(--text);
+  margin-bottom:16px;
+  border:1px solid #333;
+}
+
+button{
+  background:var(--gold);
+  font-weight:600;
+  cursor:pointer;
+}
+
+.error{
+  color:#ff6b6b;
+  font-size:14px;
+  display:none;
+}
+
+/* ===== CONTENT ===== */
+
+header{
+  padding:24px;
+  text-align:center;
+  border-bottom:1px solid #2f2f2f;
+}
+
+header h2{
+  margin:0;
+  color:var(--gold);
+  font-weight:500;
+}
+
+main{
+  max-width:900px;
+  margin:auto;
+  padding:24px;
+}
+
+/* ===== INTRO ===== */
+
+.intro{
+  min-height:70vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:16px;
+  opacity:0;
+  transform:translateY(30px);
+  animation:fadeUp 1s ease forwards;
+}
+
+.intro p{
+  color:var(--muted);
+  line-height:1.6;
+}
+
+/* ===== GALLERY — FIXED ===== */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:16px;
+  margin-top:40px;
+}
+
+.photo{
+  background:var(--card);
+  border-radius:16px;
+  overflow:hidden;
+  opacity:0;
+  transform:translateY(40px);
+  transition:.6s ease;
+  aspect-ratio:4/5;
+}
+
+.photo.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.photo:active{
+  transform:scale(.97);
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+  padding:60px 20px;
+  text-align:center;
+  color:var(--muted);
+}
+
+footer h3{
+  color:var(--gold);
+  margin-bottom:12px;
+}
+
+/* ===== LIGHTBOX ===== */
+
+.lightbox{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.95);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:10;
+}
+
+.lightbox img{
+  max-width:94%;
+  max-height:85%;
+  border-radius:16px;
+}
+
+/* ===== ANIMATIONS ===== */
+
+@keyframes fadeUp{
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== MOBILE ===== */
+
+@media (max-width:480px){
+
+  main{
+    padding:16px;
+  }
+
+  .intro{
+    min-height:auto;
+  }
+
+  .grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .photo{
+    border-radius:12px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="center">
+  <div class="login">
+    <h1>PRIVATE</h1>
+    <input id="password" type="password" placeholder="Пароль">
+    <button onclick="checkPassword()">Войти</button>
+    <div id="error" class="error">Неверный пароль</div>
+  </div>
+</div>
+
+<!-- SITE -->
+<div id="site" style="display:none">
+
+<header>
+  <h2>Кондаков Иван</h2>
+</header>
+
+<main>
+
+<section class="intro">
+  <h1>Обо мне</h1>
+  <p>
+    Веселый нрав, четыря колеса под жопой и больше ничего.
+    Иногда этого достаточно чтобы сделать жизнь интереснее.
+    Надеюсь что поездка вам запомниться и вы останитесь с положительными эмоциями.Удачи!:)
+  </p>
+  <p>
+    Прошу смотреть не спеша 
+  </p>
+</section>
+
+<section class="grid">
+
+  <div class="photo"><img src="photo2.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo9.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo1.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo3.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo7.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo8.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo10.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo11.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo12.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo13.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo14.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo13.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo14.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo17.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo19.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo4563.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo456.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo56.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo97.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo99.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo98.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo86.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo3245.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo5.jpg" onclick="openLightbox(this.src)"></div>
+  <div class="photo"><img src="photo4.jpg" onclick="openLightbox(this.src)"></div>
+
+</section>
+
+</main>
+
+<footer>
+  <h3>Спасибо за внимание</h3>
+  <p>Instagram · Telegram · Email</p>
+</footer>
+
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg">
+</div>
+
+<script>
+const PASSWORD = "1234";
+
+function checkPassword(){
+  const input = password.value;
+  if(input === PASSWORD){
+    login.style.display="none";
+    site.style.display="block";
+  } else {
+    error.style.display="block";
+  }
+}
+
+password.addEventListener("input",()=>error.style.display="none");
+password.addEventListener("keydown",e=>{
+  if(e.key==="Enter") checkPassword();
+});
+
+/* scroll animation */
+
+const photos = document.querySelectorAll(".photo");
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+    }
+  });
+},{threshold:.2});
+
+photos.forEach(p=>observer.observe(p));
+
+/* lightbox */
+
+function openLightbox(src){
+  lightboxImg.src=src;
+  lightbox.style.display="flex";
+  document.body.style.overflow="hidden";
+}
+
+function closeLightbox(){
+  lightbox.style.display="none";
+  document.body.style.overflow="";
+}
+</script>
+
+</body>
+</html>
